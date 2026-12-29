@@ -17,6 +17,7 @@ export interface Puzzle {
 }
 
 export async function getPuzzles(): Promise<Puzzle[]> {
+  try {
   const { data, error } = await supabase
     .from('ai_guess_puzzles')
     .select('*')
@@ -28,4 +29,8 @@ export async function getPuzzles(): Promise<Puzzle[]> {
     return []
   }
   return (data as Puzzle[]) || []
+  } catch (e) {
+    console.warn('getPuzzles: returning empty,', e)
+    return []
+  }
 }

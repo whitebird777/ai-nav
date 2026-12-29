@@ -6,13 +6,22 @@ import type { Tool, Category, ToolWithCategory } from './types'
 // ==================== 分类 ====================
 
 export async function getCategories(): Promise<Category[]> {
-  const { data, error } = await supabase
-    .from('categories')
-    .select('*')
-    .order('sort_order', { ascending: true })
+  try {
+    const { data, error } = await supabase
+      .from('categories')
+      .select('*')
+      .order('sort_order', { ascending: true })
 
-  if (error) throw error
-  return data
+    // Supabase 不可用（域名失效/网络/表问题）时返回空数据，不崩构建
+    if (error) {
+      console.warn('getCategories: returning empty,', error.message)
+      return []
+    }
+    return data || []
+  } catch (e) {
+    console.warn('getCategories: returning empty,', e)
+    return []
+  }
 }
 
 // ==================== 工具 ====================
@@ -22,6 +31,7 @@ export async function getTools(options?: {
   search?: string
   featured?: boolean
 }): Promise<ToolWithCategory[]> {
+  try {
   let query = supabase
     .from('tools')
     .select('*, categories!inner(name, name_en, slug)')
@@ -42,7 +52,10 @@ export async function getTools(options?: {
 
   const { data, error } = await query
 
-  if (error) throw error
+  if (error) {
+    console.warn('getTools: returning empty,', error.message)
+    return []
+  }
 
   return (data || []).map((item) => {
     const tool = item as unknown as Tool
@@ -54,11 +67,16 @@ export async function getTools(options?: {
       category_slug: cat?.slug ?? '',
     } satisfies ToolWithCategory
   })
+  } catch (e) {
+    console.warn('getTools: returning empty,', e)
+    return []
+  }
 }
 
 export async function getToolBySlug(
   slug: string
 ): Promise<ToolWithCategory | null> {
+  try {
   const { data, error } = await supabase
     .from('tools')
     .select('*, categories!inner(name, name_en, slug)')
@@ -67,7 +85,8 @@ export async function getToolBySlug(
 
   if (error) {
     if (error.code === 'PGRST116') return null // not found
-    throw error
+    console.warn('getToolBySlug: returning null,', error.message)
+    return null
   }
 
   const tool = data as unknown as Tool
@@ -78,22 +97,36 @@ export async function getToolBySlug(
     category_name_en: cat?.name_en ?? null,
     category_slug: cat?.slug ?? '',
   } satisfies ToolWithCategory
+  } catch (e) {
+    console.warn('getToolBySlug: returning null,', e)
+    return null
+  }
 }
 
 export async function getToolSlugs(): Promise<string[]> {
-  const { data, error } = await supabase
-    .from('tools')
-    .select('slug')
-
-  if (error) throw error
-  return data.map((t: { slug: string }) => t.slug)
+  try {
+    const { data, error } = await supabase.from('tools').select('slug')
+    if (error) {
+      console.warn('getToolSlugs: returning empty,', error.message)
+      return []
+    }
+    return (data || []).map((t: { slug: string }) => t.slug)
+  } catch (e) {
+    console.warn('getToolSlugs: returning empty,', e)
+    return []
+  }
 }
 
 export async function getCategorySlugs(): Promise<string[]> {
-  const { data, error } = await supabase
-    .from('categories')
-    .select('slug')
-
-  if (error) throw error
-  return data.map((c: { slug: string }) => c.slug)
+  try {
+    const { data, error } = await supabase.from('categories').select('slug')
+    if (error) {
+      console.warn('getCategorySlugs: returning empty,', error.message)
+      return []
+    }
+    return (data || []).map((c: { slug: string }) => c.slug)
+  } catch (e) {
+    console.warn('getCategorySlugs: returning empty,', e)
+    return []
+  }
 }
