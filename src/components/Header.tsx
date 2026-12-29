@@ -8,7 +8,7 @@ import { usePathname } from '@/i18n/navigation'
 import { Link } from '@/i18n/navigation'
 import Container from './Container'
 import ThemeToggle from './ThemeToggle'
-import { Heart, Palette } from 'lucide-react'
+import { Heart, MapPin, Palette } from 'lucide-react'
 
 function GitHubIcon({ size = 16 }: { size?: number }) {
   return (
@@ -66,9 +66,16 @@ export default function Header() {
               </Link>
               <Link
                 href="/about"
-                className="rounded-md px-3 py-1.5 text-zinc-600 no-underline hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+                className="hidden rounded-md px-3 py-1.5 text-zinc-600 no-underline hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 sm:block"
               >
                 {t('about')}
+              </Link>
+              <Link
+                href="/china-trip"
+                className="flex items-center gap-1 rounded-md px-2 py-1.5 font-medium text-orange-600 no-underline hover:text-orange-700 dark:text-orange-400 dark:hover:text-orange-300 sm:px-3"
+              >
+                <MapPin size={14} />
+                <span>{locale === 'zh' ? '中国旅行' : 'China Trip'}</span>
               </Link>
               <Link
                 href="/favorites"
