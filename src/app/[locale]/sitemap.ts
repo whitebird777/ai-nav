@@ -36,6 +36,14 @@ export default async function sitemap() {
       priority: 0.5,
     })
 
+    // 中国旅行攻略落地页（英文为主）
+    entries.push({
+      url: `${BASE_URL}/${locale}/china-trip`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    })
+
     // 分类页
     for (const cat of categories) {
       entries.push({
