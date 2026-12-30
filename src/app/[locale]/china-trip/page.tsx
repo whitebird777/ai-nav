@@ -40,7 +40,9 @@ export async function generateMetadata({
       description:
         'Trains, payments and bookings explained step by step, in plain English. From $20 on Fiverr.',
       type: 'website',
+      images: [{ url: '/og-china-trip.png', width: 1200, height: 630 }],
     },
+    twitter: { card: 'summary_large_image', images: ['/og-china-trip.png'] },
   }
 }
 
@@ -279,9 +281,28 @@ export default async function ChinaTripPage({
   const { locale } = await params
   setRequestLocale(locale)
   const t = locale === 'en' ? content.en : content.zh
+  const guideSlugs = [
+    '12306-foreign-passport',
+    'alipay-foreign-card',
+    'attraction-reservations',
+    null,
+  ] as const
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: t.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  }
 
   return (
-    <div className="py-10 sm:py-16">
+    <div className="py-10 pb-24 sm:py-16 sm:pb-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <Container>
         {/* Hero */}
         <header className="mx-auto max-w-3xl text-center">
@@ -322,7 +343,7 @@ export default async function ChinaTripPage({
           </h2>
           <p className="mt-2 text-zinc-600 dark:text-zinc-300">{t.painLead}</p>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            {t.pains.map((p) => (
+            {t.pains.map((p, i) => (
               <div
                 key={p.title}
                 className="rounded-2xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900"
@@ -331,6 +352,14 @@ export default async function ChinaTripPage({
                   {p.icon} {p.title}
                 </h3>
                 <p className="mt-2 text-zinc-600 dark:text-zinc-300">{p.body}</p>
+                {guideSlugs[i] && (
+                  <a
+                    href={`/${locale}/china-trip/${guideSlugs[i]}`}
+                    className="mt-3 inline-block font-semibold text-teal-800 underline dark:text-teal-300"
+                  >
+                    {locale === 'en' ? 'Free step-by-step guide →' : '免费逐步指南 →'}
+                  </a>
+                )}
               </div>
             ))}
           </div>
@@ -443,6 +472,17 @@ export default async function ChinaTripPage({
           </p>
         </section>
       </Container>
+      {/* 手机端吸底 CTA：价格和下单按钮常驻首屏底部 */}
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-zinc-200 bg-white/95 px-4 py-3 backdrop-blur sm:hidden dark:border-zinc-800 dark:bg-zinc-900/95">
+        <a
+          href={FIVERR_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="block rounded-full bg-red-700 px-6 py-3 text-center font-bold text-white"
+        >
+          {t.ctaMain}
+        </a>
+      </div>
     </div>
   )
 }
