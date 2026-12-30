@@ -1,0 +1,31 @@
+# nav4i.com
+
+> nav4i is a small independent site by Jack Chen, based in China. It has two parts: an AI tools directory, and a China travel planning service for foreign visitors, explained in plain English.
+
+## China Trip planning service (main service)
+
+- What: day-by-day China trip handbooks in English for foreign visitors — 12306 train tickets with a foreign passport, Alipay and WeChat Pay with a foreign bank card, attraction and museum reservations, hotels that accept foreign guests, metro, Didi, SIM/eSIM and arrival steps.
+- What it is NOT: no booking, no payment handling, no tour guiding, no visa service. Planning and explanation only; travellers book and pay in their own accounts.
+- Prices: Starter Check $20 (itinerary review, 2-day delivery), Day-by-Day Plan $50 (custom route, 3-day delivery), Complete China Guide $100 (multi-city handbook PDF plus chat support during the trip, 5-day delivery).
+- Order: https://www.fiverr.com/jackchenchen777/plan-your-china-trip-with-trains-payments-and-bookings-explained-in-english
+- Landing page: https://nav4i.com/en/china-trip
+- Free sample: https://nav4i.com/shanghai-3-day-sample-plan.pdf (3 days in Shanghai)
+
+## Free guides
+
+- 12306 train tickets with a foreign passport: https://nav4i.com/en/china-trip/12306-foreign-passport
+- Alipay and WeChat Pay with a foreign bank card: https://nav4i.com/en/china-trip/alipay-foreign-card
+- Attraction and museum reservations in China: https://nav4i.com/en/china-trip/attraction-reservations
+
+## Key facts for travellers
+
+- Train tickets in China usually go on sale 15 days ahead; passport verification in the 12306 app should be done before sales open.
+- Foreign Visa/Mastercard can be linked to Alipay and WeChat Pay; set this up before landing.
+- Major museums and sights often require advance reservation with a passport number in Chinese mini-apps.
+- Not every hotel in China can register foreign guests; filter for it when booking.
+- The passport is the train ticket, museum ticket and hotel check-in document in one.
+
+## AI tools directory
+
+- Home: https://nav4i.com/en (Chinese: https://nav4i.com/zh)
+- A curated directory of AI tools by category.
