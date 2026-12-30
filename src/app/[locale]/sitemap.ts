@@ -44,6 +44,20 @@ export default async function sitemap() {
       priority: 0.9,
     })
 
+    // 中国旅行免费指南页（SEO 长尾）
+    for (const guide of [
+      '12306-foreign-passport',
+      'alipay-foreign-card',
+      'attraction-reservations',
+    ]) {
+      entries.push({
+        url: `${BASE_URL}/${locale}/china-trip/${guide}`,
+        lastModified: new Date(),
+        changeFrequency: 'weekly',
+        priority: 0.85,
+      })
+    }
+
     // 分类页
     for (const cat of categories) {
       entries.push({
